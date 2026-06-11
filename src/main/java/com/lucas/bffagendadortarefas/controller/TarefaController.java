@@ -27,18 +27,18 @@ public class TarefaController implements TarefaAPIDoc {
 
     @PostMapping
     public ResponseEntity<TarefaDTO> criarTarefa(@RequestBody @Valid TarefaDTORequest tarefaDTO,
-                                                 @RequestHeader(name = "Authorization", required = false) String token) {
+                                                 @RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(tarefaService.criarTarefa(token, tarefaDTO));
     }
 
     @GetMapping
-    public ResponseEntity<List<TarefaDTO>> buscarTodasAsTarefasPorEmail(@RequestHeader(name = "Authorization", required = false) String token) {
+    public ResponseEntity<List<TarefaDTO>> buscarTodasAsTarefasPorEmail(@RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(tarefaService.buscarTodasAsTarefasPorEmail(token));
     }
 
     @GetMapping("/event")
     public ResponseEntity<TarefaDTO> buscarTarefaPorId(@RequestParam @Valid String id,
-                                                       @RequestHeader(name = "Authorization", required = false) String token){
+                                                       @RequestHeader("Authorization") String token){
         return ResponseEntity.ok(tarefaService.buscarTarefaPorId(id,token));
     }
 
@@ -46,7 +46,7 @@ public class TarefaController implements TarefaAPIDoc {
     public ResponseEntity<List<TarefaDTO>> buscarTarefasPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim,
-            @RequestHeader(name = "Authorization", required = false) String token
+            @RequestHeader("Authorization") String token
     ) {
         return ResponseEntity.ok(tarefaService.buscarTarefasPorPeriodo(inicio, fim, token));
     }
@@ -54,7 +54,7 @@ public class TarefaController implements TarefaAPIDoc {
     @GetMapping("/date")
     public ResponseEntity<List<TarefaDTO>> buscarTarefasPorDataEvento(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataEvento,
-            @RequestHeader(name = "Authorization", required = false) String token
+            @RequestHeader("Authorization") String token
     ){
         return ResponseEntity.ok(tarefaService.buscarTarefasPorDataEvento(dataEvento, token));
     }
@@ -62,19 +62,19 @@ public class TarefaController implements TarefaAPIDoc {
     @PutMapping
     public ResponseEntity<TarefaDTO> atualizarTarefa(@RequestParam @Valid String id,
                                              @RequestBody @Valid AtualizacaoTarefaDTO dto,
-                                             @RequestHeader(name = "Authorization", required = false) String token){
+                                             @RequestHeader("Authorization") String token){
         return ResponseEntity.ok(tarefaService.atualizarTarefa(id, dto, token));
     }
 
     @PatchMapping("/status")
     public ResponseEntity<TarefaDTO> atualizarStatus(@RequestBody @Valid AtualizacaoStatusDTO dto,
-                                                     @RequestHeader(name = "Authorization", required = false) String token) {
+                                                     @RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(tarefaService.atualizarStatus(dto, token));
     }
 
     @DeleteMapping
     public ResponseEntity<TarefaDTO> deletarTarefaPorId(@RequestParam @Valid String id,
-                                                        @RequestHeader(name = "Authorization", required = false) String token){
+                                                        @RequestHeader("Authorization") String token){
         return ResponseEntity.ok(tarefaService.deletarTarefaPorId(id, token));
     }
 
@@ -82,7 +82,7 @@ public class TarefaController implements TarefaAPIDoc {
     public ResponseEntity<List<TarefaDTO>> deletarTarefasPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim,
-            @RequestHeader(name = "Authorization", required = false) String token
+            @RequestHeader("Authorization") String token
     ){
         return ResponseEntity.ok(tarefaService.deletarTarefasPorPeriodo(inicio, fim, token));
     }
@@ -90,7 +90,7 @@ public class TarefaController implements TarefaAPIDoc {
     @DeleteMapping("/date")
     public ResponseEntity<List<TarefaDTO>> deletarTarefasPorDataEvento(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataEvento,
-            @RequestHeader(name = "Authorization", required = false) String token
+            @RequestHeader("Authorization") String token
     ){
         return ResponseEntity.ok(tarefaService.deletarTarefasPorDataEvento(dataEvento, token));
     }

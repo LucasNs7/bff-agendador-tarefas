@@ -23,7 +23,7 @@ public class AtualizacaoStatusDTO {
     @NotNull(message = "Status inválido! Use apenas: PENDENTE, ENVIADO ou CANCELADO.")
     @Schema(
             type = "string",
-            allowableValues = {"PENDENTE", "ENVIADO", "CANCELADO"},
+            allowableValues = {"PENDENTE", "NOTIFICADO", "CANCELADO"},
             example = "PENDENTE"
     )
     private String statusNotificacao;

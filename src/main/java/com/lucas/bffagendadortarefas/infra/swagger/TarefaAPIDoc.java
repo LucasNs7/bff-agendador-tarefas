@@ -27,7 +27,7 @@ public interface TarefaAPIDoc {
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
     ResponseEntity<TarefaDTO> criarTarefa(@RequestBody @Valid TarefaDTORequest tarefaDTO,
-                                          @RequestHeader("Authorization") String token);
+                                          @RequestHeader(name = "Authorization", required = false) String token);
 
     @GetMapping
     @Operation(summary = "Busca todas as tarefas de um usuário pelo email", description = "Retorna uma lista de tarefas encontradas")
@@ -36,7 +36,7 @@ public interface TarefaAPIDoc {
             @ApiResponse(responseCode = "404", description = "Tarefas não encontradas"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    ResponseEntity<List<TarefaDTO>> buscarTodasAsTarefasPorEmail(@RequestHeader("Authorization") String token);
+    ResponseEntity<List<TarefaDTO>> buscarTodasAsTarefasPorEmail(@RequestHeader(name = "Authorization", required = false) String token);
 
     @GetMapping("/event")
     @Operation(summary = "Busca uma tarefa pelo id da tarefa", description = "Retorna a tarefa encontrada")
@@ -46,7 +46,7 @@ public interface TarefaAPIDoc {
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
     ResponseEntity<TarefaDTO> buscarTarefaPorId(@RequestParam @Valid String id,
-                                                @RequestHeader("Authorization") String token);
+                                                @RequestHeader(name = "Authorization", required = false) String token);
 
     @GetMapping("/period")
     @Operation(summary = "Busca todas as tarefas de um usuário pelo período", description = "Retorna uma lista de tarefas encontradas")
@@ -58,7 +58,7 @@ public interface TarefaAPIDoc {
     ResponseEntity<List<TarefaDTO>> buscarTarefasPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim,
-            @RequestHeader("Authorization") String token
+            @RequestHeader(name = "Authorization", required = false) String token
     );
 
     @GetMapping("/date")
@@ -70,7 +70,7 @@ public interface TarefaAPIDoc {
     })
     ResponseEntity<List<TarefaDTO>> buscarTarefasPorDataEvento(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataEvento,
-            @RequestHeader("Authorization") String token
+            @RequestHeader(name = "Authorization", required = false) String token
     );
 
     @PutMapping
@@ -82,7 +82,7 @@ public interface TarefaAPIDoc {
     })
     ResponseEntity<TarefaDTO> atualizarTarefa(@RequestParam @Valid String id,
                                               @RequestBody @Valid AtualizacaoTarefaDTO dto,
-                                              @RequestHeader("Authorization") String token);
+                                              @RequestHeader(name = "Authorization", required = false) String token);
 
     @PatchMapping("/status")
     @Operation(summary = "Atualiza o status de uma tarefa", description = "Retorna a tarefa atualizada")
@@ -92,7 +92,7 @@ public interface TarefaAPIDoc {
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
     ResponseEntity<TarefaDTO> atualizarStatus(@RequestBody @Valid AtualizacaoStatusDTO dto,
-                                              @RequestHeader("Authorization") String token);
+                                              @RequestHeader(name = "Authorization", required = false) String token);
 
     @DeleteMapping
     @Operation(summary = "Deleta uma tarefa por id", description = "Retorna a tarefa deletada")
@@ -102,7 +102,7 @@ public interface TarefaAPIDoc {
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
     ResponseEntity<TarefaDTO> deletarTarefaPorId(@RequestParam @Valid String id,
-                                                 @RequestHeader("Authorization") String token);
+                                                 @RequestHeader(name = "Authorization", required = false) String token);
 
     @DeleteMapping("/period")
     @Operation(summary = "Deleta tarefas por período", description = "Retorna uma lista de tarefas deletadas")
@@ -114,7 +114,7 @@ public interface TarefaAPIDoc {
     ResponseEntity<List<TarefaDTO>> deletarTarefasPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim,
-            @RequestHeader("Authorization") String token
+            @RequestHeader(name = "Authorization", required = false) String token
     );
 
     @DeleteMapping("/date")
@@ -126,6 +126,6 @@ public interface TarefaAPIDoc {
     })
     ResponseEntity<List<TarefaDTO>> deletarTarefasPorDataEvento(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataEvento,
-            @RequestHeader("Authorization") String token
+            @RequestHeader(name = "Authorization", required = false) String token
     );
 }
