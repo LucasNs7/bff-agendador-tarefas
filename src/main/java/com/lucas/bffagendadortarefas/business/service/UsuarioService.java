@@ -6,6 +6,7 @@ import com.lucas.bffagendadortarefas.business.dto.out.*;
 import com.lucas.bffagendadortarefas.infra.client.UsuarioClient;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -18,7 +19,7 @@ public class UsuarioService {
         return usuarioClient.criarUsuario(usuarioDTO);
     }
 
-    public String login(@NonNull LoginDTO loginDTO) {
+    public String autenticarUsuario(LoginDTO loginDTO) {
         return usuarioClient.login(loginDTO);
     }
 
