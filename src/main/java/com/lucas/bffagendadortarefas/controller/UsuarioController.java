@@ -26,8 +26,8 @@ public class UsuarioController implements UsuarioAPIDoc {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody LoginDTO loginDTO) {
-        return usuarioService.login(loginDTO);
+    public ResponseEntity<String> login(@RequestBody LoginDTO loginDTO) {
+        return ResponseEntity.ok(usuarioService.autenticarUsuario(loginDTO));
     }
 
     @GetMapping
