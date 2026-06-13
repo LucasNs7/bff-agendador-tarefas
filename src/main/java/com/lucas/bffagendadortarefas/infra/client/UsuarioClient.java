@@ -5,7 +5,6 @@ import com.lucas.bffagendadortarefas.business.dto.input.*;
 import com.lucas.bffagendadortarefas.business.dto.out.*;
 import jakarta.validation.Valid;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @FeignClient(name = "usuario", url = "${usuario.url}")

@@ -30,7 +30,7 @@ public interface UsuarioAPIDoc {
             @ApiResponse(responseCode = "400", description = "Credenciais inválidas"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    ResponseEntity<String> login(@RequestBody LoginDTO loginDTO);
+    String login(@RequestBody LoginDTO loginDTO);
 
     @GetMapping
     @Operation(summary = "Busca usuário por email", description = "Retorna as informações de um usuário")
