@@ -29,7 +29,7 @@ public class CronService {
     private String senha;
 
     private String serverLogin(LoginDTO dto) {
-        return usuarioService.login(dto);
+        return usuarioService.autenticarUsuario(dto);
     }
 
     private LoginDTO paraDTO() {
