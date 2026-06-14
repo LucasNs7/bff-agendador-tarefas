@@ -32,7 +32,7 @@ graph TD
 
 ## Tecnologias e Funcionalidades:
 
-- Stack: Java 17+, Spring Boot 3.x, Spring Cloud OpenFeign.
+- Stack: Java 17, Spring Boot, Spring Cloud OpenFeign.
 
 - Autenticação: Spring Security com JWT.
 
